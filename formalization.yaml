@@ -1,0 +1,119 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "A set of 80 points in the plane with no orthogonal 4-partition"
+  description: >-
+    An orthogonal k-partition of a set of 2m points in the plane is a pair of perpendicular lines
+    cutting it into four cyclically consecutive classes of sizes k, k, m - k, m - k, points on a
+    line being assignable to either adjacent sector. Every such set has an orthogonal 1-partition
+    (Maldonado and Roldán-Pensado). Martínez-Sandoval (arXiv:2609.16757) gives a 96-point set with
+    no orthogonal 8-partition and asks for the smallest k with a counterexample, in particular
+    whether one exists for some 2 ≤ k ≤ 7. We give an explicit centrally symmetric set of 80
+    integer points with no orthogonal 4-partition, certified in Lean by a kernel check over all
+    rays and open cones of directions cut out by the critical directions.
+  authors:
+    - name: "Alexander Wilms"
+      github: "8xp4jtb47i5h"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - name: "Alexander Wilms"
+      github: "8xp4jtb47i5h"
+
+classification:
+  arxiv: ["math.CO", "math.MG"]
+  msc2020: ["52C35", "52A37", "68U05"]
+
+sources:
+  - title: "An 80-point set with no orthogonal 4-partition"
+    authors:
+      - "Alexander Wilms"
+    type: "original-proof"
+    location: "README.md of this repository (the point set and the proof outline)"
+    relationship: "other"
+    note: >-
+      The point set was found for this formalization, by simulated annealing over centrally
+      symmetric point sets, and re-checked by an independent exact-arithmetic script. We know of
+      no earlier presentation of it.
+    license: "Apache-2.0"
+    author_endorsement: "participated"
+  - title: "Counterexamples and symmetry for uneven orthogonal mass partitions in the plane"
+    authors:
+      - "Leonardo Martínez-Sandoval"
+    id: "arXiv:2609.16757"
+    type: "preprint"
+    location: "https://arxiv.org/abs/2609.16757"
+    relationship: "background"
+    note: >-
+      Source of the problem (Problem q:smaller-discrete: "What is the smallest integer k for which
+      the discrete orthogonal partition problem admits a counterexample? In particular, does a
+      counterexample exist for some 2 ≤ k ≤ 7?"), of the boundary convention (points on a cutting
+      line may be assigned to either adjacent sector), and of the 96-point example for k = 8. The
+      Lean statements are our own.
+    license: "CC-BY-4.0"
+    author_endorsement: "not-contacted"
+
+related_formalizations: []
+
+status:
+  scope: >-
+    Complete for the stated result: an explicit set of 80 points with no orthogonal 4-partition
+    is proved, with no sorry and only the standard axioms. Whether counterexamples exist for
+    k = 2 or k = 3 is not addressed.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Claude Opus 5.5"]
+      framework: "Claude Code"
+      tool_setup: >-
+        AI agent working in a local shell with Lean 4, Lake, Mathlib, C++, HIP and Python. Parallel
+        sub-agents screened conjectures and open problems extracted from recent arXiv papers. The
+        point set was found by simulated annealing (C++ and a GPU variant) over centrally symmetric
+        point sets, then checked by an independent exact-arithmetic Python script. In Lean, a
+        reflective checker over integer certificates is evaluated with decide +kernel.
+      cost:
+        wall_time: "about four hours"
+        spend_usd: "subscription-based"
+        hardware: "local machine (8 cores, 64 GB RAM, AMD GPU)"
+      prompting_notes: >-
+        The human asked the agent to pursue open problems found by mining recent arXiv papers,
+        and to use the GPU for searches where useful.
+  spend_usd: "subscription-based"
+  notes: >-
+    The Lean code was written by the AI agent under the direction of the responsible maintainer.
+    Correctness rests on the Lean kernel and Comparator; no human has reviewed the proof line by
+    line.
+
+fidelity:
+  divergences: >-
+    The plane is ℝ × ℝ with the usual dot product. Lines are given by a nonzero normal vector and
+    an offset; perpendicularity is dot u v = 0. The sector assignment σ must put points strictly
+    on one side of a line on that side, and may put points on a line on either side, which is the
+    paper's convention in which points on either cutting line may be assigned arbitrarily to
+    adjacent sectors. The cyclic pattern k, k, m - k, m - k is expressed as: two adjacent sectors
+    (differing in one coordinate of Bool × Bool) of size k, and the other two of size |P|/2 - k.
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "none"
+  notes: >-
+    The point set was checked by two independent programs. As a consistency check, the exact
+    checker confirms the paper's 96-point example for k = 8 and finds partitions in random point
+    sets. No independent human mathematical review has been performed.
+
+alignment:
+  namespace: "OrthPartition"
+  statements:
+    - source: "arXiv:2609.16757, Problem q:smaller-discrete, k = 4"
+      lean: "OrthPartition.exists_no_orthPartition_80_4"
+      module: "Challenge"
+      status: "proved"
+      note: "An explicit set of 80 points in the plane with no orthogonal 4-partition."
+
+acknowledgements: >-
+  Mathlib; L. Martínez-Sandoval for the problem and the k = 8 example; Palomar's starter template.
